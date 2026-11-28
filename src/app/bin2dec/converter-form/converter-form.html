@@ -1,0 +1,51 @@
+<form id="bin2dec-form" class="flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+        <div class="flex items-baseline justify-between gap-4">
+            <label for="binary-input" class="text-[15px] font-medium">Número binário</label>
+            <app-length-counter [textLength]="inputLength()"/>
+        </div>
+
+        <input
+            id="binary-input"
+            type="text"
+            placeholder="10110101"
+            (input)="onCleanResultEmpty($event); onInvalidBinary($event)"
+            [formField]="binaryForm.binary"
+            [class.focus-visible:outline-danger]="binaryInvalid()"
+            [class.focus-visible:outline-accent]="!binaryInvalid()"
+            class="h-14 w-full rounded-[10px] border-2 border-field-line bg-field px-4 font-mono text-xl tracking-[0.12em] text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-colors sm:text-2xl">
+        @if(binaryInvalid()){
+            <p id="binary-error" class="text-sm font-medium text-danger">Use apenas 0 e 1.</p>
+        }
+        <p id="binary-hint" class="text-sm text-muted">Apenas 0 e 1, no máximo 8 dígitos.</p>
+    </div>
+
+    <div class="flex flex-col gap-2">
+        <label for="decimal-output" class="text-[15px] font-medium">Decimal</label>
+        <output 
+        id="decimal-output" 
+        for="binary-input" 
+        class="flex min-h-[72px] w-full items-center break-all rounded-[10px] bg-well px-4 font-mono text-4xl sm:min-h-[88px] sm:text-5xl">
+        {{resultDec()}}</output>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row">
+          <button
+            id="convert-button"
+            type="submit"
+            disabled
+            [disabled]="inputLength() === 0 || binaryInvalid()"
+            (click)="onConvert($event)"
+            class="h-12 w-full rounded-[10px] border-2 border-accent bg-accent px-6 text-[15px] font-bold text-[var(--on-accent)] enabled:hover:opacity-90 enabled:active:opacity-80 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-well disabled:text-muted motion-safe:transition-colors sm:w-auto sm:min-w-[160px] [touch-action:manipulation]">
+            Converter
+          </button>
+          
+          <button
+            id="clear-button"
+            type="button"
+            (click)="onClean()"
+            class="h-12 w-full rounded-[10px] border-2 border-line px-6 text-[15px] font-medium text-ink hover:bg-well focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-well motion-safe:transition-colors sm:w-auto [touch-action:manipulation]">
+            Limpar
+          </button>
+    </div>
+</form>

@@ -1,0 +1,32 @@
+<div class="flex items-center justify-between gap-4">
+    <h2 id="history-title" class="text-lg font-bold tracking-tight">Histórico</h2>
+    <button
+        id="history-clear"
+        type="button"
+        [hidden]="conversionHistory().length === 0"
+        (click)="onClean()"
+        class="inline-flex h-11 items-center rounded-[10px] px-3 text-sm font-medium text-muted underline underline-offset-4 hover:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent [touch-action:manipulation]">
+        Limpar histórico
+    </button>
+</div>
+
+<p id="history-empty" class="rounded-[10px] bg-well px-4 py-5 text-sm text-muted">
+    Suas conversões aparecem aqui.
+</p>
+
+<ul id="history-list" class="m-0 flex max-h-[18rem] list-none flex-col gap-2 overflow-y-auto p-0">
+    @for (conversion of conversionHistory(); track conversion) {
+        <li>
+            <button
+                type="button"
+                class="history-item flex min-h-[52px] w-full items-center justify-between gap-4 rounded-[10px] border border-line px-4 text-left hover:bg-well focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-well motion-safe:transition-colors [touch-action:manipulation]">
+                <span class="history-binary font-mono text-base tracking-[0.12em] sm:text-lg">{{conversion.binary}}</span>
+                <span aria-hidden="true" class="text-muted">→</span>
+                <span class="flex items-center gap-3 font-mono text-base sm:text-lg">
+                    <span class="history-decimal font-medium">{{conversion.dec}}</span>
+                </span>
+            </button>
+        </li>
+    }
+</ul>
+

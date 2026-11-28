@@ -1,0 +1,84 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-well: var(--well);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: #F4F1EA;
+    --card: #FFFDF8;
+    --ink: #1C1B18;
+    --muted: #5F5B52;
+    --line: #DDD8CB;
+    --well: #ECE8DC;
+    --field: #FFFFFF;
+    --field-line: #8A8578;
+    --accent: #1F4FD8;
+    --danger: #B3261E;
+    --ok: #1B6E3A;
+    --show-sun: none;
+    --show-moon: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #141413;
+      --card: #1E1D1A;
+      --ink: #F4F1EA;
+      --muted: #B5B0A3;
+      --line: #34322D;
+      --well: #2A2925;
+      --field: #141413;
+      --field-line: #9A9588;
+      --accent: #8FADFF;
+      --danger: #FF8F86;
+      --ok: #7BDCA4;
+      --show-sun: block;
+      --show-moon: none;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #141413;
+    --card: #1E1D1A;
+    --ink: #F4F1EA;
+    --muted: #B5B0A3;
+    --line: #34322D;
+    --well: #2A2925;
+    --field: #141413;
+    --field-line: #9A9588;
+    --accent: #8FADFF;
+    --danger: #FF8F86;
+    --ok: #7BDCA4;
+    --show-sun: block;
+    --show-moon: none;
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
