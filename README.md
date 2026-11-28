@@ -14,9 +14,9 @@ Além da conversão, a aplicação possui um histórico gerenciado de forma reat
 
 ## Demonstração
 
-<!-- Adicione uma captura de tela real do projeto e substitua este comentário:
-![Interface do Bin2Dec](./assets/preview.png)
--->
+
+![Interface do Bin2Dec](./assets/preview.gif)
+
 
 ## Funcionalidades
 
